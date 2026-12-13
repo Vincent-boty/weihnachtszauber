@@ -1,1 +1,551 @@
 
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weihnachtszauber 🎄</title>
+<style>
+:root {
+  --green:#28734e;
+  --dark:#174a35;
+  --red:#e46c72;
+  --gold:#f4c96b;
+  --cream:#fffaf0;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+  color:#34483c;
+  background:linear-gradient(145deg,#e7f5eb,#fff0e8);
+  min-height:100vh;
+}
+header {
+  text-align:center;
+  padding:35px 12px 20px;
+}
+header .snow {font-size:26px;letter-spacing:12px}
+h1 {
+  font-size:clamp(2.2rem,7vw,3.5rem);
+  color:var(--dark);
+  margin:12px 0 5px;
+}
+.subtitle {color:#718879}
+main {width:min(720px,92%);margin:auto auto 45px}
+.panel {
+  background:white;
+  border:2px solid #e6eee5;
+  border-radius:24px;
+  padding:23px;
+  margin:18px 0;
+  box-shadow:0 10px 28px #315d3b12;
+}
+h2 {color:var(--dark);margin-top:0}
+button {
+  border:0;
+  border-radius:14px;
+  padding:13px 18px;
+  background:var(--green);
+  color:white;
+  font-size:1rem;
+  font-weight:bold;
+  cursor:pointer;
+  margin:4px 0;
+}
+button:hover {background:var(--dark)}
+button:disabled {opacity:.55;cursor:not-allowed}
+.secondary {background:#e8f2e9;color:var(--dark)}
+.danger {background:#c85c62}
+input,textarea {
+  width:100%;
+  border:2px solid #e1eae0;
+  border-radius:12px;
+  padding:13px;
+  margin:7px 0 14px;
+  font:inherit;
+  background:#fffefa;
+}
+textarea {min-height:105px;resize:vertical}
+label {font-weight:bold;color:#526b59}
+.tree-scene {
+  text-align:center;
+  padding:25px 10px;
+  border-radius:22px;
+  background:linear-gradient(#e9f5ff,#f4fbef);
+}
+.tree {font-size:clamp(140px,35vw,220px);line-height:1.2}
+.counter {
+  display:inline-block;
+  background:white;
+  border-radius:30px;
+  padding:10px 18px;
+  color:var(--green);
+  font-weight:bold;
+  margin-top:12px;
+}
+.notice {
+  padding:13px;
+  border-radius:12px;
+  background:#fff4d8;
+  color:#795b20;
+  margin:12px 0;
+  overflow-wrap:anywhere;
+}
+.success {background:#e8f6e9;color:#28613c}
+.hidden {display:none!important}
+.blessing {
+  background:#fff8ed;
+  border:1px solid #f1e4ce;
+  border-radius:14px;
+  padding:14px;
+  margin:10px 0;
+  overflow-wrap:anywhere;
+}
+.blessing p {white-space:pre-wrap}
+.blessing small {color:#879386}
+.small {font-size:.9rem;color:#718879}
+footer {text-align:center;padding:20px;color:#809083}
+hr {border:0;border-top:1px solid #e8eee6;margin:22px 0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="snow">❄ ✨ ❄</div>
+  <h1>Weihnachtszauber 🎄</h1>
+  <div class="subtitle">Ein kleiner Ort voller Weihnachtswünsche</div>
+</header>
+
+<main>
+
+<section id="home" class="panel hidden">
+  <h2>🎁 Deine eigene Weihnachtswelt</h2>
+  <p>Erstelle deinen persönlichen Weihnachtsbaum und sammle liebe Wünsche von deinen Freunden.</p>
+  <button id="createBtn">🎄 Meinen Baum erstellen</button>
+
+  <hr>
+
+  <h3>🔑 Hast du schon einen Baum?</h3>
+  <p class="small">Mit deinem Wiederherstellungsschlüssel kannst du deinen Baum zurückholen.</p>
+
+  <label for="restoreTreeId">Baum-ID</label>
+  <input id="restoreTreeId" placeholder="Deine Baum-ID">
+
+  <label for="restoreSecret">Wiederherstellungsschlüssel</label>
+  <input id="restoreSecret" placeholder="Dein geheimer Schlüssel">
+
+  <button id="restoreBtn" class="secondary">Baum wiederherstellen</button>
+</section>
+
+<section id="treePage" class="hidden">
+
+  <div class="tree-scene">
+    <div style="font-size:30px">⭐ ❄️ ✨</div>
+    <div class="tree">🎄</div>
+    <div style="font-size:27px">🎁 🧸 🎁</div>
+    <div class="counter" id="count">✨ 0 Weihnachtswünsche</div>
+  </div>
+
+  <section class="panel">
+    <h2>💌 Hinterlasse einen Wunsch</h2>
+    <p>Schreibe eine kleine Nachricht für den Besitzer dieses Baumes.</p>
+
+    <form id="blessingForm">
+      <label for="author">Dein Name (optional)</label>
+      <input id="author" maxlength="40" placeholder="Zum Beispiel: Alex">
+
+      <label for="message">Dein Weihnachtswunsch</label>
+      <textarea id="message" maxlength="300" required
+        placeholder="Ich wünsche dir frohe Weihnachten! ✨"></textarea>
+
+      <button id="sendBtn" type="submit">🎀 Wunsch hinzufügen</button>
+    </form>
+
+    <p class="small">Bitte keine privaten Daten wie Telefonnummern oder Adressen eintragen.</p>
+    <div id="visitorStatus" class="notice hidden"></div>
+  </section>
+
+  <section class="panel">
+    <h2>🌟 Teile diesen Baum</h2>
+    <p>Schicke den Link an deine Freunde. Sie können Wünsche hinterlassen, aber nicht die Nachrichten anderer lesen.</p>
+    <input id="shareLink" readonly>
+    <button id="copyLink" class="secondary">🔗 Link kopieren</button>
+  </section>
+
+  <section id="ownerPanel" class="panel hidden">
+    <h2>👑 Dein Baum – Verwaltung</h2>
+    <p>Nur du kannst die Wünsche sehen und verwalten.</p>
+    <button id="loadBlessings">💌 Wünsche anzeigen</button>
+    <div id="ownerBlessings"></div>
+  </section>
+</section>
+
+<section id="recoveryNotice" class="panel hidden">
+  <h2>🎉 Dein Baum ist fertig!</h2>
+  <div class="notice success">
+    <strong>Speichere deinen Wiederherstellungsschlüssel!</strong>
+    <p>Du brauchst ihn, um deinen Baum später wiederzufinden und deine Wünsche zu verwalten.</p>
+    <input id="newSecret" readonly>
+    <button id="copySecret" class="secondary">🔑 Schlüssel kopieren</button>
+  </div>
+  <p>Dein persönlicher Baum-Link:</p>
+  <input id="newTreeLink" readonly>
+  <button id="goToTree">Meinen Baum öffnen 🎄</button>
+</section>
+
+<div id="status" class="notice hidden" role="status"></div>
+
+</main>
+
+<footer>
+  Mit ❤️ für eine schöne Weihnachtszeit
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+
+/* =========================================
+   1. SUPABASE VERBINDUNG
+   Hier deine eigenen Daten eintragen!
+========================================= */
+
+const SUPABASE_URL = "https://mqqjrsajtuaoydrddyal.supabase.co";
+
+const SUPABASE_KEY = "HIER_DEIN_PUBLISHABLE_KEY_EINTRAGEN";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+/* =========================================
+   2. GRUNDFUNKTIONEN
+========================================= */
+
+const $ = id => document.getElementById(id);
+
+let treeId = new URLSearchParams(location.search).get("tree");
+let recoveryHash = null;
+let pendingTreeLink = "";
+
+function showStatus(message, success=false) {
+  const box = $("status");
+  box.textContent = message;
+  box.className = "notice" + (success ? " success" : "");
+  box.classList.remove("hidden");
+}
+
+function hideStatus() {
+  $("status").classList.add("hidden");
+}
+
+function showPage(id) {
+  $("home").classList.add("hidden");
+  $("treePage").classList.add("hidden");
+  $(id).classList.remove("hidden");
+}
+
+function storageKey(id) {
+  return "weihnachtszauber-owner-" + id;
+}
+
+function makeSecret() {
+  const bytes = crypto.getRandomValues(new Uint8Array(32));
+  return Array.from(bytes)
+    .map(b => b.toString(16).padStart(2,"0"))
+    .join("");
+}
+
+async function hashSecret(secret) {
+  const data = new TextEncoder().encode(secret);
+  const digest = await crypto.subtle.digest("SHA-256",data);
+
+  return Array.from(new Uint8Array(digest))
+    .map(b => b.toString(16).padStart(2,"0"))
+    .join("");
+}
+
+function formatCount(n) {
+  return n + (n === 1
+    ? " Weihnachtswunsch"
+    : " Weihnachtswünsche");
+}
+
+async function copyText(value) {
+  try {
+    await navigator.clipboard.writeText(value);
+    showStatus("Erfolgreich kopiert! 🎄",true);
+  } catch {
+    showStatus("Bitte markiere den Text und kopiere ihn manuell.");
+  }
+}
+
+/* =========================================
+   3. BAUM ERSTELLEN
+========================================= */
+
+$("createBtn").addEventListener("click",async () => {
+  hideStatus();
+
+  const button = $("createBtn");
+  button.disabled = true;
+
+  try {
+    const secret = makeSecret();
+    const secretHash = await hashSecret(secret);
+
+    const {data,error} = await db.rpc("create_tree",{
+      p_recovery_hash:secretHash
+    });
+
+    if (error) throw error;
+
+    treeId = data;
+
+    localStorage.setItem(storageKey(treeId),secret);
+
+    const link = location.origin + location.pathname +
+      "?tree=" + encodeURIComponent(treeId);
+
+    $("newSecret").value = secret;
+    $("newTreeLink").value = link;
+    pendingTreeLink = link;
+
+    $("home").classList.add("hidden");
+    $("recoveryNotice").classList.remove("hidden");
+
+  } catch(error) {
+    showStatus("Fehler beim Erstellen: " + error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+$("copySecret").addEventListener("click",() => {
+  copyText($("newSecret").value);
+});
+
+$("goToTree").addEventListener("click",() => {
+  location.href = pendingTreeLink;
+});
+
+/* =========================================
+   4. BAUM WIEDERHERSTELLEN
+========================================= */
+
+$("restoreBtn").addEventListener("click",async () => {
+  hideStatus();
+
+  const id = $("restoreTreeId").value.trim();
+  const secret = $("restoreSecret").value.trim();
+
+  if (!id || !secret) {
+    showStatus("Bitte beide Felder ausfüllen.");
+    return;
+  }
+
+  try {
+    const hash = await hashSecret(secret);
+
+    const {error} = await db.rpc("owner_blessings",{
+      p_tree_id:id,
+      p_recovery_hash:hash
+    });
+
+    if (error) throw error;
+
+    localStorage.setItem(storageKey(id),secret);
+
+    location.href = location.pathname +
+      "?tree=" + encodeURIComponent(id);
+
+  } catch(error) {
+    showStatus("Wiederherstellung fehlgeschlagen. Bitte überprüfe deine Angaben.");
+  }
+});
+
+/* =========================================
+   5. BAUM LADEN
+========================================= */
+
+async function loadTree() {
+  showPage("treePage");
+
+  $("shareLink").value = location.href;
+  $("visitorStatus").classList.add("hidden");
+
+  const {data,error} = await db.rpc("get_blessing_count",{
+    p_tree_id:treeId
+  });
+
+  if (error) {
+    showStatus("Dieser Baum wurde nicht gefunden.");
+    $("blessingForm").classList.add("hidden");
+    return;
+  }
+
+  $("blessingForm").classList.remove("hidden");
+  $("count").textContent = "✨ " + formatCount(Number(data));
+
+  const savedSecret = localStorage.getItem(storageKey(treeId));
+
+  if (savedSecret) {
+    recoveryHash = await hashSecret(savedSecret);
+    $("ownerPanel").classList.remove("hidden");
+  } else {
+    recoveryHash = null;
+    $("ownerPanel").classList.add("hidden");
+  }
+
+  hideStatus();
+}
+
+/* =========================================
+   6. WUNSCH HINZUFÜGEN
+========================================= */
+
+$("blessingForm").addEventListener("submit",async event => {
+  event.preventDefault();
+  hideStatus();
+
+  const author = $("author").value.trim() || "Ein Weihnachtsgast";
+  const message = $("message").value.trim();
+
+  if (!message) return;
+
+  const button = $("sendBtn");
+  button.disabled = true;
+
+  try {
+    const {error} = await db.rpc("add_blessing",{
+      p_tree_id:treeId,
+      p_author:author,
+      p_message:message
+    });
+
+    if (error) throw error;
+
+    $("message").value = "";
+    $("author").value = "";
+
+    $("visitorStatus").textContent =
+      "🎉 Dein Weihnachtswunsch wurde hinzugefügt!";
+
+    $("visitorStatus").classList.remove("hidden");
+
+    await loadTree();
+
+  } catch(error) {
+    showStatus("Dein Wunsch konnte nicht gespeichert werden: " + error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+/* =========================================
+   7. LINK KOPIEREN
+========================================= */
+
+$("copyLink").addEventListener("click",() => {
+  copyText($("shareLink").value);
+});
+
+/* =========================================
+   8. EIGENE WÜNSCHE ANZEIGEN
+========================================= */
+
+$("loadBlessings").addEventListener("click",async () => {
+  const box = $("ownerBlessings");
+  box.replaceChildren();
+
+  if (!recoveryHash) {
+    showStatus("Bitte stelle zuerst deinen Baum wieder her.");
+    return;
+  }
+
+  const {data,error} = await db.rpc("owner_blessings",{
+    p_tree_id:treeId,
+    p_recovery_hash:recoveryHash
+  });
+
+  if (error) {
+    showStatus("Die Wünsche konnten nicht geladen werden.");
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    box.textContent = "Noch keine Weihnachtswünsche vorhanden. ✨";
+    return;
+  }
+
+  data.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "blessing";
+
+    const name = document.createElement("strong");
+    name.textContent = "💌 " + item.author;
+
+    const message = document.createElement("p");
+    message.textContent = item.message;
+
+    const date = document.createElement("small");
+    date.textContent = new Date(item.created_at)
+      .toLocaleString("de-DE");
+
+    const remove = document.createElement("button");
+    remove.className = "danger";
+    remove.textContent = "Wunsch löschen";
+
+    remove.addEventListener("click",async () => {
+      if (!confirm("Diesen Wunsch wirklich löschen?")) return;
+
+      remove.disabled = true;
+
+      const {error:deleteError} = await db.rpc("delete_blessing",{
+        p_tree_id:treeId,
+        p_blessing_id:item.id,
+        p_recovery_hash:recoveryHash
+      });
+
+      if (deleteError) {
+        showStatus("Löschen fehlgeschlagen.");
+        remove.disabled = false;
+      } else {
+        await loadTree();
+        $("loadBlessings").click();
+      }
+    });
+
+    card.append(name,message,date,document.createElement("br"),remove);
+    box.append(card);
+  });
+});
+
+/* =========================================
+   9. START
+========================================= */
+
+(async function start() {
+
+  if (
+    !window.supabase ||
+    SUPABASE_KEY === "sb_publishable_RD82-6ndm32_jLPXuqJNmw_7UE3z437"
+  ) {
+    showPage("home");
+    showStatus("Bitte trage zuerst deinen Supabase Publishable Key ein.");
+    return;
+  }
+
+  if (treeId) {
+    await loadTree();
+  } else {
+    showPage("home");
+  }
+
+})();
+
+</script>
+</body>
+</html>
+
